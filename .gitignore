@@ -1,0 +1,4 @@
+node_modules/
+config/payments.js
+data/payments.json
+.env

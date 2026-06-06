@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#8B2F2F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="中医体质全面自测 — 60题覆盖21个证型，了解你的体质">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <link rel="manifest" href="manifest.json">
+  <title>中医体质自测</title>
+  <link rel="stylesheet" href="css/style.css?v=20260605a">
+</head>
+<body>
+
+<div class="app-container" id="app">
+
+  <!-- ══════ Header ══════ -->
+  <div class="header" style="display:none;">
+    <div class="header-back">
+      <button class="btn-back" id="btn-page-back" onclick="Router.back()" style="flex-shrink:0;background:none;border:none;color:var(--gold-light);cursor:pointer;padding:4px 6px;" aria-label="返回">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="header-content">
+        <h1>☯ <span id="header-title">中医体质自测</span></h1>
+        <p id="header-sub">60题 · 21证型 · 全面评估</p>
+      </div>
+      <button class="lang-toggle" id="lang-toggle" onclick="switchLanguage()">EN</button>
+    </div>
+  </div>
+
+  <!-- ══════ 页面容器 ══════ -->
+
+  <!-- ─── 登录页 ─── -->
+  <div class="page active" id="page-login">
+    <div class="auth-container">
+      <div class="auth-logo">☯</div>
+      <div class="auth-title" id="login-title">TCM Constitution Quiz</div>
+      <div class="auth-subtitle" id="login-subtitle">60 Questions · 21 Syndromes · Know Your Body</div>
+      <div style="text-align:center;margin:8px 0 4px;">
+        <button class="lang-toggle auth-lang-toggle" id="auth-lang-toggle" onclick="switchLanguage()">中</button>
+      </div>
+      <form class="auth-form" id="login-form">
+        <div class="form-group">
+          <label id="login-label-user">Username</label>
+          <input type="text" class="form-input" id="login-username" placeholder="Enter username" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label id="login-label-pass">Password</label>
+          <input type="password" class="form-input" id="login-password" placeholder="Enter password" autocomplete="current-password" required>
+          <div class="error-text"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:8px;" id="login-btn">Log In</button>
+      </form>
+      <div class="auth-switch" id="login-switch">
+        No account yet? <a id="login-to-register">Register now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 注册页 ─── -->
+  <div class="page" id="page-register">
+    <div class="auth-container">
+      <div class="auth-logo">☯</div>
+      <div class="auth-title" id="reg-title">Register</div>
+      <div class="auth-subtitle" id="reg-subtitle">Create an account to start your assessment</div>
+      <div style="text-align:center;margin:8px 0 4px;">
+        <button class="lang-toggle auth-lang-toggle" id="reg-lang-toggle" onclick="switchLanguage()">中</button>
+      </div>
+      <form class="auth-form" id="register-form">
+        <div class="form-group">
+          <label id="reg-label-user">Username</label>
+          <input type="text" class="form-input" id="register-username" placeholder="2-20 characters" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label id="reg-label-pass">Password</label>
+          <input type="password" class="form-input" id="register-password" placeholder="At least 4 characters" autocomplete="new-password" required>
+        </div>
+        <div class="form-group">
+          <label id="reg-label-confirm">Confirm Password</label>
+          <input type="password" class="form-input" id="register-confirm" placeholder="Confirm password" autocomplete="new-password" required>
+          <div class="error-text"></div>
+        </div>
+        <button type="submit" class="btn btn-secondary" style="margin-top:8px;" id="reg-btn">Register</button>
+      </form>
+      <div class="auth-switch" id="reg-switch">
+        Already have an account? <a id="register-to-login">Log in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 主菜单 ─── -->
+  <div class="page" id="page-menu">
+    <div class="content">
+      <div class="menu-header">
+        <div class="greeting">👋 你好，<span id="greeting-name"></span></div>
+        <div class="greeting-sub">今天感觉如何？来测测你的体质吧</div>
+      </div>
+      <div class="menu-cards">
+        <div class="menu-card" id="card-alarms">
+          <div class="menu-card-icon" style="background:rgba(139,47,47,0.1);">⏰</div>
+          <div class="menu-card-body">
+            <h3 id="menu-card-alarms-title">时辰养生</h3>
+            <p id="menu-card-alarms-desc">中医子午流注 · 定时养生提醒</p>
+          </div>
+          <div class="alarm-dot"></div>
+          <div class="menu-card-arrow">›</div>
+        </div>
+        <div class="menu-card" id="card-daily">
+          <div class="menu-card-icon" style="background:rgba(200,169,81,0.12);">🃏</div>
+          <div class="menu-card-body">
+            <h3 id="menu-card-daily-title">每日一课</h3>
+            <p id="menu-card-daily-desc">抽卡得每日养生小贴士 · 今日剩余：2 次</p>
+          </div>
+          <div class="menu-card-arrow">›</div>
+        </div>
+        <div class="menu-card" id="card-collection-menu">
+          <div class="menu-card-icon" style="background:rgba(124,179,66,0.12);">📚</div>
+          <div class="menu-card-body">
+            <h3 id="menu-card-collection-title">我的卡集</h3>
+            <p id="menu-card-collection-desc">查看已收藏的养生小贴士</p>
+          </div>
+          <div class="menu-card-arrow">›</div>
+        </div>
+        <div class="menu-card" id="card-quiz">
+          <div class="menu-card-icon red">📝</div>
+          <div class="menu-card-body">
+            <h3 id="menu-card-quiz-title">开始测评</h3>
+            <p id="menu-card-quiz-desc">60题全面自测 · 约15分钟</p>
+          </div>
+          <div class="menu-card-arrow">›</div>
+        </div>
+        <div class="menu-card" id="card-history">
+          <div class="menu-card-icon gold">📊</div>
+          <div class="menu-card-body">
+            <h3 id="menu-card-history-title">历史记录</h3>
+            <p id="history-count">暂无记录</p>
+          </div>
+          <div class="menu-card-arrow">›</div>
+        </div>
+        <div class="menu-card" id="card-vip">
+          <div class="menu-card-icon" style="background:linear-gradient(135deg,rgba(200,169,81,0.2),rgba(200,169,81,0.35));">👑</div>
+          <div class="menu-card-body">
+            <h3 id="vip-card-title">会员中心</h3>
+            <p id="vip-card-desc">解锁穴位按摩 · 生活建议</p>
+          </div>
+          <div class="menu-card-arrow">›</div>
+        </div>
+        <div class="menu-card" id="card-tcm">
+          <div class="menu-card-icon" style="background:rgba(200,169,81,0.12);">☯️</div>
+          <div class="menu-card-body">
+            <h3 id="menu-card-tcm-title">中医指南</h3>
+            <p id="menu-card-tcm-desc">阴阳五行 · 了解中医基础</p>
+          </div>
+          <div class="menu-card-arrow">›</div>
+        </div>
+        <div class="menu-card" id="card-profile">
+          <div class="menu-card-icon green">👤</div>
+          <div class="menu-card-body">
+            <h3 id="menu-card-profile-title">个人中心</h3>
+            <p id="menu-card-profile-desc">账号设置 · 数据管理</p>
+          </div>
+          <div class="menu-card-arrow">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 答题页 ─── -->
+  <div class="page" id="page-quiz">
+    <div class="quiz-progress">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+      </div>
+      <div class="progress-text" id="quiz-progress-text">1 / 60</div>
+      <div class="progress-category" id="quiz-category">当前：脾系统</div>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-number" id="quiz-number">第 1 题</div>
+      <div class="quiz-question" id="quiz-question">加载中...</div>
+      <div class="quiz-rating" id="quiz-ratings"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn btn-ghost btn-sm" id="quiz-prev">← 上一题</button>
+      <button class="btn btn-primary btn-sm" id="quiz-next" disabled>下一题 →</button>
+    </div>
+  </div>
+
+  <!-- ─── 结果页 ─── -->
+  <div class="page" id="page-result">
+    <div class="content">
+      <div class="results-summary">
+        <div class="results-date" id="result-date"></div>
+        <h2 id="result-title-h2">📋 体质测评报告</h2>
+        <div class="results-sub" id="result-summary-text"></div>
+      </div>
+
+      <h3 id="result-heading-top" style="font-size:1rem;margin-bottom:12px;color:var(--clay-red);">🏆 重点关注</h3>
+      <div id="result-top"></div>
+
+      <h3 id="result-heading-scores" style="font-size:1rem;margin:20px 0 12px;color:var(--ink-light);">📈 全部证型评分</h3>
+      <div id="result-scores-grid" class="scores-grid"></div>
+
+      <h3 id="result-heading-plans" style="font-size:1rem;margin:20px 0 12px;color:var(--gold-dark);">💡 改善方案</h3>
+      <div id="result-details"></div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;">
+        <button class="btn btn-primary" id="btn-retry">🔄 重新测评</button>
+        <button class="btn btn-ghost" id="btn-back-menu">返回主页</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 历史记录页 ─── -->
+  <div class="page" id="page-history">
+    <div class="content">
+      <h2 id="history-page-title" style="font-size:1.1rem;margin-bottom:16px;color:var(--clay-red);">📊 历史记录</h2>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- ─── 会员升级页 ─── -->
+  <div class="page" id="page-vip">
+    <div class="content" id="vip-content"></div>
+  </div>
+
+  <!-- ─── 支付页 ─── -->
+  <div class="page" id="page-payment">
+    <div class="content" id="payment-content"></div>
+  </div>
+
+  <!-- ─── TCM 指南页 ─── -->
+  <div class="page" id="page-tcm">
+    <div class="content" id="tcm-content"></div>
+  </div>
+
+  <!-- ─── 每日卡片页 ─── -->
+  <div class="page" id="page-cards">
+    <div class="content" id="cards-content"></div>
+  </div>
+
+  <!-- ─── 卡片收藏页 ─── -->
+  <div class="page" id="page-card-collection">
+    <div class="content" id="collection-content"></div>
+  </div>
+
+  <!-- ─── 时辰养生闹钟页 ─── -->
+  <div class="page" id="page-alarms">
+    <div class="content" id="alarms-content"></div>
+  </div>
+
+  <!-- ─── 闹钟提醒浮层 ─── -->
+  <div class="alarm-toast" id="alarm-toast">
+    <button class="alarm-toast-close" onclick="Alarms.dismissToast()">✕</button>
+    <div class="alarm-toast-header" id="alarm-toast-header">⏰ 时辰提醒</div>
+    <div class="alarm-toast-body" id="alarm-toast-body"></div>
+  </div>
+
+  <!-- ─── 个人中心页 ─── -->
+  <div class="page" id="page-profile">
+    <div class="content">
+      <div class="results-summary">
+        <div style="font-size:3rem;">👤</div>
+        <h2 style="color:var(--clay-red);margin-top:8px;"><span id="profile-username"></span></h2>
+        <div class="results-sub" style="margin-top:4px;">
+          <span id="profile-created-label">注册时间：</span><span id="profile-created"></span>
+        </div>
+        <div class="results-sub">
+          <span id="profile-count-label">测评次数：</span><span id="profile-count"></span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;">
+        <button class="btn btn-outline" id="btn-clear-all"><span id="btn-clear-all-text">🗑️ 清除所有历史记录</span></button>
+        <button class="btn btn-ghost" id="btn-logout"><span id="btn-logout-text">🚪 退出登录</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 底部导航 ─── -->
+  <nav class="nav-bar" style="display:none;">
+    <button class="nav-item active" data-page="menu">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label" id="nav-label-home">首页</span>
+    </button>
+    <button class="nav-item" data-page="quiz">
+      <span class="nav-icon">📝</span>
+      <span class="nav-label" id="nav-label-quiz">测评</span>
+    </button>
+    <button class="nav-item" data-page="cards">
+      <span class="nav-icon">🃏</span>
+      <span class="nav-label" id="nav-label-cards">抽卡</span>
+    </button>
+    <button class="nav-item" data-page="history">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label" id="nav-label-history">历史</span>
+    </button>
+    <button class="nav-item" data-page="profile">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label" id="nav-label-profile">我的</span>
+    </button>
+  </nav>
+</div>
+
+<script src="data/questions.js?v=20260605a"></script>
+<script src="data/syndromes.js?v=20260605a"></script>
+<script src="data/i18n.js?v=20260605a"></script>
+<script src="data/tcm-guide.js?v=20260605a"></script>
+<script src="data/tcm-cards.js?v=20260605a"></script>
+<script src="data/alarms.js?v=20260605a"></script>
+<script src="js/app.js?v=20260605a"></script>
+
+<!-- ─── Service Worker 注册 ─── -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+
+</body>
+</html>
